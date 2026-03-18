@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title class="ion-text-center">Mi Contador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-background">
+  <div class="counter-container">
+    
+    <!-- Display Value -->
+    <div class="counter-display">
+      <h1 class="counter-value">{{ count }}</h1>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <ion-button 
+        shape="round" 
+        color="danger" 
+        size="large" 
+        class="control-btn shadow-btn"
+        (click)="decrement()">
+        <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button 
+        shape="round" 
+        color="light" 
+        size="large" 
+        class="control-btn shadow-btn reset-btn"
+        (click)="reset()">
+        <ion-icon slot="icon-only" name="refresh-outline" color="dark"></ion-icon>
+      </ion-button>
+
+      <ion-button 
+        shape="round" 
+        color="success" 
+        size="large" 
+        class="control-btn shadow-btn"
+        (click)="increment()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Step Configuration -->
+    <div class="step-config-card">
+      <ion-card>
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label position="stacked">Aumentar/Disminuir de a:</ion-label>
+            <ion-input 
+              type="number" 
+              min="1" 
+              [(ngModel)]="step" 
+              class="step-input"
+              placeholder="Ej. 1">
+            </ion-input>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

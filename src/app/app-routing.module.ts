@@ -8,8 +8,12 @@ const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'contador',
     pathMatch: 'full'
+  },
+  {
+    path: 'contador',
+    loadChildren: () => import('./contador/contador.module').then( m => m.ContadorPageModule)
   },
 ];
 
